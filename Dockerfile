@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY pytest.ini .
+COPY components/ components/
+COPY locators/ locators/
+COPY pages/ pages/
+COPY tests/ tests/
+
+CMD ["python", "-m", "pytest", "-v"]

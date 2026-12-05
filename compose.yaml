@@ -1,0 +1,11 @@
+services:
+  tests:
+    build: .
+    environment:
+      APPIUM_URL: ${APPIUM_URL:-http://host.docker.internal:4723}
+      APPIUM_APP_PACKAGE: ${APPIUM_APP_PACKAGE:-com.saucelabs.mydemoapp.rn}
+      APPIUM_DEVICE_NAME: ${APPIUM_DEVICE_NAME:-Android Emulator}
+      APPIUM_UDID: ${APPIUM_UDID:-}
+      APPIUM_APP_ACTIVITY: ${APPIUM_APP_ACTIVITY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -34,7 +34,18 @@ def driver():
     try:
         yield session
     finally:
-        session.quit()
+        package = (
+            session.capabilities.get("appium:appPackage")
+            or session.capabilities.get("appPackage")
+            or capabilities.get("appium:appPackage")
+        )
+        try:
+            if not package:
+                raise RuntimeError("Cannot clear app data: appPackage is missing from Appium capabilities")
+            session.execute_script("mobile: terminateApp", {"appId": package})
+            session.execute_script("mobile: clearApp", {"appId": package})
+        finally:
+            session.quit()
 
 @pytest.fixture
 def pages(driver):

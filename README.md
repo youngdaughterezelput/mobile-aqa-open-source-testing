@@ -31,3 +31,23 @@ python -m pytest tests/test_header.py -v
 ```
 
 Reusable UI components live in `components/`; element selectors live in `locators/`, grouped by component or screen. Pages and components use these selectors, while `PageFactory` creates them with the same driver.
+
+## Docker
+
+The Docker image contains Python and the test suite. An Android device or emulator and an Appium server with the UiAutomator2 driver are still required outside the container. Install `com.saucelabs.mydemoapp.rn` on that device before running the tests.
+
+Start Appium on the host with an address accessible to Docker:
+
+```bash
+appium --address 0.0.0.0 --port 4723
+```
+
+Then run the tests:
+
+```bash
+docker compose run --build --rm tests
+```
+
+By default, Docker connects to `http://host.docker.internal:4723`. Set `APPIUM_URL` for another server. `APPIUM_APP_PACKAGE`, `APPIUM_APP_ACTIVITY`, `APPIUM_DEVICE_NAME`, and `APPIUM_UDID` can also be supplied as environment variables. Set `APPIUM_UDID` when multiple Android devices are connected to the Appium host.
+
+After every test, Appium terminates the app and clears its local data. The next test starts with default local state, and the final test leaves its data cleared. This also removes saved logins and local settings; backend account data requires separate cleanup.

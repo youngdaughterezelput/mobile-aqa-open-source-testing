@@ -9,6 +9,14 @@ class Header(BasePage):
     def visible(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator)).is_displayed()
 
+    def controls_are_visible(self):
+        return all(self.visible(locator) for locator in (
+            HeaderLocators.MENU,
+            HeaderLocators.LOGO,
+            HeaderLocators.SORT,
+            HeaderLocators.CART,
+        ))
+
     def open_menu(self):
         self.click(HeaderLocators.MENU)
 

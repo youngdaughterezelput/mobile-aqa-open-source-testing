@@ -14,3 +14,6 @@ class ShopPage(BasePage):
 
     def add_to_cart(self):
         self.click(ShopLocators.ADD_TO_CART)
+
+    def submit_second_star_review(self):
+        self.click(ShopLocators.SECOND_REVIEW_STAR)

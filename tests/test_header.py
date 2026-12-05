@@ -22,3 +22,10 @@ def test_sort_menu_shows_all_options(pages):
     header.open_sort()
     for option in HeaderLocators.SORT_OPTIONS.values():
         assert header.visible(option)
+
+
+def test_header_remains_visible_at_end_of_products(pages):
+    products = pages.product_list()
+    products.scroll_to_end()
+    assert products.last_product_is_visible()
+    assert pages.header().controls_are_visible()

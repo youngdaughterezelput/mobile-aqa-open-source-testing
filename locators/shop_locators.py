@@ -3,8 +3,7 @@ from appium.webdriver.common.appiumby import AppiumBy
 
 class ShopLocators:
     PRODUCTS_SCREEN = (AppiumBy.ACCESSIBILITY_ID, "products screen")
-    LAST_PRODUCT = (AppiumBy.ANDROID_UIAUTOMATOR,
-                    'new UiSelector().text("Test.allTheThings() T-Shirt")')
+    LAST_PRODUCT = (AppiumBy.ACCESSIBILITY_ID, "Test.allTheThings() T-Shirt")
     FIRST_IMAGE = (AppiumBy.ANDROID_UIAUTOMATOR,
                    'new UiSelector().className("android.widget.ImageView").instance(4)')
     VIEW_GROUP = (AppiumBy.ANDROID_UIAUTOMATOR,

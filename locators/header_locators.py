@@ -7,6 +7,7 @@ class HeaderLocators:
     CART = (AppiumBy.ACCESSIBILITY_ID, "cart badge")
     LOGO = (AppiumBy.ACCESSIBILITY_ID, "longpress reset app")
     CATALOG_ITEM = (AppiumBy.ACCESSIBILITY_ID, "menu item catalog")
+    GEO_LOCATION_ITEM = (AppiumBy.ACCESSIBILITY_ID, "menu item geo location")
     SORT_OPTIONS = {
         "name_ascending": (AppiumBy.ACCESSIBILITY_ID, "nameAsc"),
         "name_descending": (AppiumBy.ACCESSIBILITY_ID, "nameDesc"),

@@ -51,3 +51,7 @@ docker compose run --build --rm tests
 By default, Docker connects to `http://host.docker.internal:4723`. Set `APPIUM_URL` for another server. `APPIUM_APP_PACKAGE`, `APPIUM_APP_ACTIVITY`, `APPIUM_DEVICE_NAME`, and `APPIUM_UDID` can also be supplied as environment variables. Set `APPIUM_UDID` when multiple Android devices are connected to the Appium host.
 
 After every test, Appium terminates the app and clears its local data. The next test starts with default local state, and the final test leaves its data cleared. This also removes saved logins and local settings; backend account data requires separate cleanup.
+
+## Geo Location tests
+
+`tests/test_geo_location.py` checks navigation from the menu and compares the latitude and longitude displayed by the app with the device's current coordinates read through Appium. Run with `python3 -m pytest tests/test_geo_location.py -v`. The coordinate test needs location services enabled and location permission granted to the app. It waits for a nonzero device location and allows a small difference while the position changes. This screen reads Android location services directly; it does not fetch coordinates from the app backend.

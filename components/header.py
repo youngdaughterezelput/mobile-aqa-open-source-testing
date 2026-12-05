@@ -28,3 +28,6 @@ class Header(BasePage):
 
     def open_catalog_from_menu(self):
         self.click(HeaderLocators.CATALOG_ITEM)
+
+    def open_geo_location_from_menu(self):
+        self.click(HeaderLocators.GEO_LOCATION_ITEM)

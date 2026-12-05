@@ -9,17 +9,19 @@ class ProductList(BasePage):
         products = self.wait.until(EC.presence_of_element_located(ShopLocators.PRODUCTS_SCREEN))
         bounds = products.rect
         for _ in range(max_swipes):
-            can_scroll_further = self.driver.execute_script("mobile: scrollGesture", {
+            if self.last_product_is_visible():
+                return
+            self.driver.execute_script("mobile: swipeGesture", {
                 "left": bounds["x"],
                 "top": bounds["y"],
                 "width": bounds["width"],
                 "height": bounds["height"],
-                "direction": "down",
+                "direction": "up",
                 "percent": 0.8,
             })
-            if not can_scroll_further:
-                return
-        raise AssertionError(f"Product list did not reach the end after {max_swipes} swipes")
+        assert self.last_product_is_visible(), (
+            f"Last product did not appear after {max_swipes} swipes"
+        )
 
     def last_product_is_visible(self):
-        return self.wait.until(EC.visibility_of_element_located(ShopLocators.LAST_PRODUCT)).is_displayed()
+        return any(element.is_displayed() for element in self.driver.find_elements(*ShopLocators.LAST_PRODUCT))

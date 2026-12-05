@@ -6,7 +6,7 @@ from pages.base_page import BasePage
 
 class ReviewModal(BasePage):
     def is_visible(self):
-        return self.wait.until(EC.visibility_of_element_located(ReviewModalLocators.MODAL)).is_displayed()
+        return self.message_is_visible()
 
     def message_is_visible(self):
         return self.wait.until(EC.visibility_of_element_located(ReviewModalLocators.MESSAGE)).is_displayed()
@@ -18,4 +18,4 @@ class ReviewModal(BasePage):
         self.click(ReviewModalLocators.CONFIRM)
 
     def is_closed(self):
-        return self.wait.until(EC.invisibility_of_element_located(ReviewModalLocators.MODAL))
+        return self.wait.until(EC.invisibility_of_element_located(ReviewModalLocators.MESSAGE))
